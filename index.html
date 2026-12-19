@@ -144,7 +144,7 @@
     }
     .hero-grid {
       display: grid; grid-template-columns: minmax(0, 1fr) 340px;
-      gap: 80px; align-items: center;
+      gap: 80px; align-items: end;
     }
     .status {
       display: inline-flex; align-items: center; gap: 10px;
@@ -173,7 +173,7 @@
     .hero-h1 .accent { color: var(--accent); }
     .hero-sub {
       font-size: 18px; line-height: 1.6; color: var(--ink-2);
-      max-width: 560px; margin-bottom: 32px;
+      max-width: 560px; margin-bottom: 36px;
     }
     .hero-sub strong { font-weight: 500; color: var(--ink); }
     .hero-cta { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -206,7 +206,7 @@
     .figure-val small { font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
 
     /* career path */
-    .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin: 8px 0 0; max-width: 620px; }
+    .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin-top: 28px; }
     .path li { position: relative; padding-top: 18px; padding-right: 16px; }
     .path li::before {
       content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--line);
@@ -220,7 +220,7 @@
     .path .mono { color: var(--muted); font-size: 10px; display: block; margin-bottom: 4px; }
     .path-name { font-size: 15px; font-weight: 500; }
     .path li:not(.now) .path-name { color: var(--ink-2); }
-    .path-note { margin: 16px 0 36px; font-size: 14px; color: var(--muted); max-width: 560px; }
+    .path-note { margin-top: 16px; font-size: 14px; color: var(--muted); }
     .path-note .serif { font-size: 17px; color: var(--ink); }
 
     /* ── SECTIONS ── */
@@ -251,7 +251,7 @@
       transition: background 0.15s;
     }
     .ledger-idx { color: var(--muted); }
-    .ledger-q { grid-column: 2; font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
+    .ledger-q { font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
     .ledger-a { font-size: 15px; color: var(--muted); line-height: 1.6; }
     .ledger-arr { color: var(--line-strong); transition: color 0.15s, transform 0.15s; }
     .ledger-row:hover .ledger-idx, .ledger-row:hover .ledger-arr { color: var(--accent); }
@@ -273,7 +273,7 @@
     /* ── ARTICLES ── */
     .articles { list-style: none; border-top: 1px solid var(--ink); }
     .article-row {
-      display: grid; grid-template-columns: 240px minmax(0, 1fr) 120px 110px;
+      display: grid; grid-template-columns: 240px minmax(0, 1fr) 140px 24px;
       gap: 48px; align-items: baseline;
       padding: 28px 0; border-bottom: 1px solid var(--line);
       text-decoration: none; color: inherit;
@@ -283,7 +283,7 @@
     .article-title { font-size: 24px; font-weight: 500; letter-spacing: -0.025em; line-height: 1.25; margin-bottom: 6px; transition: color 0.15s; }
     .article-teaser { font-size: 15px; color: var(--muted); }
     .article-time { color: var(--muted); text-align: right; }
-    .article-arr { font-size: 13px; font-weight: 500; text-align: right; white-space: nowrap; color: var(--accent); transition: color 0.15s, transform 0.15s; }
+    .article-arr { color: var(--line-strong); transition: color 0.15s, transform 0.15s; }
     .article-row:hover .article-title { color: var(--accent); }
     .article-row:hover .article-arr { color: var(--accent); transform: translateX(3px); }
     .empty-note { color: var(--muted); font-size: 14px; padding: 24px 0; }
@@ -325,7 +325,7 @@
     .hero-sub   { animation: fadeUp 0.6s 0.16s ease both; }
     .hero-cta   { animation: fadeUp 0.6s 0.24s ease both; }
     .hero-photo { animation: fadeUp 0.7s 0.2s ease both; }
-    .path, .path-note { animation: fadeUp 0.6s 0.2s ease both; }
+    .figures, .path, .path-note { animation: fadeUp 0.6s 0.32s ease both; }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
       html { scroll-behavior: auto; }
@@ -339,7 +339,7 @@
       .principle .mono { margin-bottom: 16px; }
       .sec-head, .ledger-head, .ledger-row, .article-row { grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 24px; gap: 32px; }
       .sec-head { grid-template-columns: 160px minmax(0, 1fr); }
-      .article-row { grid-template-columns: 160px minmax(0, 1fr) 100px 100px; }
+      .article-row { grid-template-columns: 160px minmax(0, 1fr) 110px 24px; }
     }
     @media (max-width: 860px) {
       :root { --gutter: 22px; }
@@ -359,12 +359,12 @@
       .ledger-head { display: none; }
       .ledger-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
       .ledger-arr { display: none; }
-      .ledger-q { grid-column: auto; font-size: 19px; }
+      .ledger-q { font-size: 19px; }
       .principles { grid-template-columns: 1fr; }
       .principle:nth-child(even) { padding-left: 0; border-left: none; }
       .article-row { grid-template-columns: 1fr; gap: 8px; }
       .article-time { text-align: left; }
-      .article-arr { text-align: left; }
+      .article-arr { display: none; }
       .weekly-grid { grid-template-columns: 1fr; }
       .weekly-card + .weekly-card { padding-left: 0; border-left: none; border-top: 1px solid var(--line); }
       #contact { padding: 80px 0 32px; }
@@ -377,14 +377,14 @@
 <!-- ── NAV ── -->
 <nav>
   <div class="wrap nav-inner">
-    <a href="#hero" class="nav-logo"><span class="nav-mark">R<b>P</b></span></a>
+    <a href="#hero" class="nav-logo"><span class="nav-mark">R<b>P</b></span>Riccardo Pollacchini</a>
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#work">Work</a></li>
         <li><a href="#thinking">Thinking</a></li>
-        <li><a href="#articles">Articles</a></li>
+        <li><a href="#articles">Writing</a></li>
       </ul>
-      <a href="#contact" class="btn btn-dark btn-sm">Contact</a>
+      <a href="#contact" class="btn btn-dark btn-sm">Get in touch</a>
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
@@ -396,7 +396,7 @@
 <div class="nav-mobile-menu" id="nav-mobile-menu">
   <a href="#work" onclick="closeMobileMenu()">Work</a>
   <a href="#thinking" onclick="closeMobileMenu()">Thinking</a>
-  <a href="#articles" onclick="closeMobileMenu()">Articles</a>
+  <a href="#articles" onclick="closeMobileMenu()">Writing</a>
   <a href="#contact" onclick="closeMobileMenu()">Contact</a>
 </div>
 
@@ -405,27 +405,36 @@
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <div class="status"><span class="dot"></span>Copenhagen</div>
+        <div class="status"><span class="dot"></span>Head of Business Finance at Lenus<span class="sep">/</span>Copenhagen</div>
         <h1 class="hero-h1">Finance as your <span class="accent">scaling</span> <span class="serif">partner.</span></h1>
         <p class="hero-sub">
-          I'm Riccardo, Head of Business Finance at Lenus, a Nordic health-tech scale-up that has raised more than €80M. I build the planning, analytics and decision systems that connect revenue, cost, cash and execution.
+          I'm Riccardo. At <strong>Lenus</strong>, a Nordic health-tech scale-up that has raised more than €80M, I build the planning, analytics and decision systems that connect revenue, cost, cash and execution.
         </p>
-        <ol class="path" aria-label="Career path">
-          <li><span class="path-name">Engineering</span></li>
-          <li><span class="path-name">Data</span></li>
-          <li><span class="path-name">FP&amp;A</span></li>
-          <li class="now"><span class="path-name">Business Finance</span></li>
-        </ol>
-        <p class="path-note">With every move I've come closer to the decisions behind the numbers.</p>
         <div class="hero-cta">
-          <a href="#work" class="btn btn-dark">What I work on</a>
+          <a href="#work" class="btn btn-dark">What I work on <span class="arr">→</span></a>
           <a href="#contact" class="btn btn-line">Get in touch</a>
         </div>
       </div>
       <figure class="hero-photo">
         <img src="/Riccardo_Pollacchini-002_2048px.jpg" alt="Riccardo Pollacchini" />
+        <figcaption><span>Riccardo Pollacchini</span><span class="mono">CPH · CET</span></figcaption>
       </figure>
     </div>
+
+    <div class="figures" aria-label="At a glance">
+      <div class="figure"><span class="mono">Role · Head of</span><div class="figure-val">Business Finance</div></div>
+      <div class="figure"><span class="mono">Company</span><div class="figure-val">Lenus <small>Health-tech</small></div></div>
+      <div class="figure"><span class="mono">Capital raised</span><div class="figure-val">€80M+</div></div>
+      <div class="figure"><span class="mono">Focus</span><div class="figure-val">Revenue · Cost · Cash</div></div>
+    </div>
+
+    <ol class="path" aria-label="Career path">
+      <li><span class="mono">01</span><span class="path-name">Engineering</span></li>
+      <li><span class="mono">02</span><span class="path-name">Data</span></li>
+      <li><span class="mono">03</span><span class="path-name">FP&amp;A</span></li>
+      <li class="now"><span class="mono">04 · Now</span><span class="path-name">Business Finance</span></li>
+    </ol>
+    <p class="path-note">With every move I've come closer to <span class="serif">the decisions behind the numbers.</span></p>
   </div>
 </section>
 
@@ -433,36 +442,49 @@
 <section id="work">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono">Work</div>
+      <div class="sec-label mono"><b>01</b> Work</div>
       <div>
         <h2 class="sec-h2">Problems I like <span class="serif">to solve.</span></h2>
         <p class="sec-lead">The questions leadership teams bring to me, and how I go about answering them.</p>
       </div>
     </div>
-        <ol class="ledger">
+    <div class="ledger-head mono" aria-hidden="true"><span>Ref.</span><span>The question</span><span>How I answer it</span><span></span></div>
+    <ol class="ledger" style="border-top:none">
       <li class="ledger-row">
-        <div class="ledger-q">“Are we ready for the next investor meeting?”</div>
+        <span class="ledger-idx mono">Q.01 · Investors</span>
+        <div class="ledger-q">Are we ready for the next investor meeting?</div>
         <div class="ledger-a">A clear narrative, the industry KPIs behind it, and an honest read against the benchmarks, ready before investors ask.</div>
+        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
-        <div class="ledger-q">“Why did growth slow last quarter?”</div>
+        <span class="ledger-idx mono">Q.02 · Growth</span>
+        <div class="ledger-q">Why did growth slow last quarter?</div>
         <div class="ledger-a">Growth taken apart: cohort, retention, new business, channel and product, until the driver that changed is visible.</div>
+        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
-        <div class="ledger-q">“Can we afford 10 more commercial hires?”</div>
+        <span class="ledger-idx mono">Q.03 · Headcount</span>
+        <div class="ledger-q">Can we afford 10 more commercial hires?</div>
         <div class="ledger-a">Each hire planned against the return it should bring, with clear performance expectations and a date to check them.</div>
+        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
-        <div class="ledger-q">“How do we execute the plan?”</div>
+        <span class="ledger-idx mono">Q.04 · Execution</span>
+        <div class="ledger-q">How do we execute the plan?</div>
         <div class="ledger-a">The financial plan broken into OKRs and milestones, then tracked with the project discipline that keeps them moving.</div>
+        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
-        <div class="ledger-q">“Did the investment pay off?”</div>
+        <span class="ledger-idx mono">Q.05 · Returns</span>
+        <div class="ledger-q">Did the investment pay off?</div>
         <div class="ledger-a">From the original case to the actual return: what was promised, what was delivered, and what it added in shareholder value.</div>
+        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
-        <div class="ledger-q">“Why do Sales and Finance report different numbers?”</div>
+        <span class="ledger-idx mono">Q.06 · Data</span>
+        <div class="ledger-q">Why do Sales and Finance report different numbers?</div>
         <div class="ledger-a">One source of truth, and a structured root-cause analysis every time two numbers disagree.</div>
+        <span class="ledger-arr">→</span>
       </li>
     </ol>
   </div>
@@ -472,7 +494,7 @@
 <section id="thinking">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono">Thinking</div>
+      <div class="sec-label mono"><b>02</b> Thinking</div>
       <div>
         <h2 class="sec-h2">What I <span class="serif">believe.</span></h2>
         <p class="sec-lead">Five principles I keep coming back to. They come from what I've seen work and fail, and they are always in progress.</p>
@@ -480,27 +502,27 @@
     </div>
     <ol class="principles">
       <li class="principle">
-        <span class="mono">01</span>
+        <span class="mono">P/01</span>
         <div class="principle-text">A method is worth 100 processes</div>
         <p class="principle-desc">One shared way of working replaces a hundred separate rules.</p>
       </li>
       <li class="principle">
-        <span class="mono">02</span>
+        <span class="mono">P/02</span>
         <div class="principle-text">Build systems that nudge people to take the right actions</div>
         <p class="principle-desc">Make the right action the easiest one to take.</p>
       </li>
       <li class="principle">
-        <span class="mono">03</span>
+        <span class="mono">P/03</span>
         <div class="principle-text">A tool nobody uses has no impact</div>
         <p class="principle-desc">Building is the cheap part. Adoption is the real work.</p>
       </li>
       <li class="principle">
-        <span class="mono">04</span>
+        <span class="mono">P/04</span>
         <div class="principle-text">Complementarity is a necessary foundation for synergy</div>
         <p class="principle-desc">A team adds up when its roles differ and fit together.</p>
       </li>
       <li class="principle">
-        <span class="mono">05</span>
+        <span class="mono">P/05</span>
         <div class="principle-text">Communicate the what, not the how</div>
         <p class="principle-desc">Set the goal clearly, and let people find the way.</p>
       </li>
@@ -509,8 +531,14 @@
 </section>
 
 <!-- ── ARTICLES ── -->
-<section id="articles" aria-label="Articles">
+<section id="articles">
   <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-label mono"><b>03</b> Writing</div>
+      <div>
+        <h2 class="sec-h2">Notes from <span class="serif">the finance seat.</span></h2>
+      </div>
+    </div>
     <div class="articles" id="articles-list">
       <div class="article-row is-loading">
         <span class="mono article-cat">Loading</span>
@@ -524,9 +552,9 @@
 <section id="weekly" style="display: none;">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono">Weekly brief</div>
+      <div class="sec-label mono"><b>04</b> Weekly brief</div>
       <div>
-        <h2 class="sec-h2">External signals,<br><span class="serif">every week.</span></h2>
+        <h2 class="sec-h2">External signals, <span class="serif">every week.</span></h2>
         <p class="sec-lead">Every week I scan the noise so you don't have to. Seven sections covering what's moving in SaaS, ARR trends, margin pressure, capital markets, and the questions every finance leader should be asking.</p>
       </div>
     </div>
@@ -543,14 +571,14 @@
 <section id="contact">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono">Contact</div>
+      <div class="sec-label mono"><b>→</b> Contact</div>
       <div>
         <h2 class="sec-h2">Let's <span class="serif">talk.</span></h2>
         <div class="contact-body">
           <p>I'm always glad to spar with peers, and I occasionally collaborate with founders and finance leaders on problems where my experience is useful. LinkedIn is the easiest way to reach me.</p>
-          <a href="https://www.linkedin.com/in/riccardo-pollacchini" target="_blank" class="btn btn-light">
+          <a href="https://www.linkedin.com/in/riccardo-pollacchini" target="_blank" rel="noopener" class="btn btn-light">
             <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            Connect on LinkedIn
+            Connect on LinkedIn <span class="arr">→</span>
           </a>
         </div>
       </div>
@@ -645,7 +673,7 @@
           <div class="article-teaser">${ARTICLE_TEASERS[a.slug] || articleTeaser(a.body)}</div>
         </div>
         <span class="mono article-time">${a.readTime || ''}</span>
-        <span class="article-arr">Read more →</span>
+        <span class="article-arr">→</span>
       </a>
     `).join('');
   }
