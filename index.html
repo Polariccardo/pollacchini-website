@@ -209,8 +209,8 @@
     .path { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin-top: 28px; }
     .path::before {
       /* one line across the whole path: light at the start, full blue at Business Finance */
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-      background: linear-gradient(to right, #DCDCFF 0%, #A6A6FF 30%, #6C6CFF 55%, var(--accent) 75%, var(--accent) 100%);
+      content: ''; position: absolute; top: 0; left: 0; width: calc(75% + 4px); height: 2px;
+      background: linear-gradient(to right, #DCDCFF 0%, #A6A6FF 33%, #6C6CFF 66%, var(--accent) 100%);
     }
     .path li { position: relative; padding-top: 18px; padding-right: 16px; }
     .path li::after {
@@ -357,7 +357,9 @@
       .figure, .figure + .figure { padding: 16px 16px 18px 0; border-left: none; }
       .figure:nth-child(even) { padding-left: 16px; border-left: 1px solid var(--line); }
       .figure:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
-      .path { grid-template-columns: 1fr 1fr; row-gap: 22px; }
+      .path li { padding-right: 8px; }
+      .path-name { font-size: 13px; }
+      .status { font-size: 12px; gap: 8px; white-space: nowrap; }
       section { padding: 80px 0; }
       .sec-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
       .sec-label { padding-top: 0; }
