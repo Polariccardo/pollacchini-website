@@ -249,21 +249,16 @@
     #work { border-top: 1px solid var(--line); }
     .ledger { list-style: none; border-top: 1px solid var(--ink); }
     .ledger-head, .ledger-row {
-      display: grid; grid-template-columns: 240px minmax(0, 1.1fr) minmax(0, 1fr) 24px;
+      display: grid; grid-template-columns: 240px minmax(0, 1.1fr) minmax(0, 1fr);
       gap: 48px; align-items: baseline;
     }
     .ledger-head { padding: 12px 0; border-bottom: 1px solid var(--line); color: var(--muted); }
     .ledger-row {
       padding: 26px 0; border-bottom: 1px solid var(--line);
-      transition: background 0.15s;
     }
     .ledger-idx { color: var(--muted); }
     .ledger-q { font-size: 21px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; text-wrap: balance; }
     .ledger-a { font-size: 15px; color: var(--muted); line-height: 1.6; }
-    .ledger-arr { color: var(--line-strong); transition: color 0.15s, transform 0.15s; }
-    .ledger-row:hover .ledger-idx, .ledger-row:hover .ledger-arr { color: var(--accent); }
-    .ledger-row:hover .ledger-a { color: var(--ink-2); }
-    .ledger-row:hover .ledger-arr { transform: translateX(3px); }
 
     /* ── THINKING ── */
     #thinking { background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -345,7 +340,8 @@
       .principle, .principle + .principle { padding: 24px 24px 24px 0; border-left: none; border-bottom: 1px solid var(--line); }
       .principle:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
       .principle .mono { margin-bottom: 16px; }
-      .ledger-head, .ledger-row, .article-row { grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 24px; gap: 32px; }
+      .ledger-head, .ledger-row { grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr); gap: 32px; }
+      .article-row { gap: 32px; }
       .article-row { grid-template-columns: 160px minmax(0, 1fr) 110px 24px; }
     }
     @media (max-width: 860px) {
@@ -366,7 +362,6 @@
       .sec-head { margin-bottom: 36px; }
       .ledger-head { display: none; }
       .ledger-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
-      .ledger-arr { display: none; }
       .ledger-q { font-size: 19px; }
       .principles { grid-template-columns: 1fr; }
       .principle:nth-child(even) { padding-left: 0; border-left: none; }
@@ -456,43 +451,37 @@
         <p class="sec-lead">The questions leadership teams bring to me, and how I go about answering them.</p>
       </div>
     </div>
-    <div class="ledger-head mono" aria-hidden="true"><span>Ref.</span><span>The question</span><span>How I answer it</span><span></span></div>
+    <div class="ledger-head mono" aria-hidden="true"><span>Ref.</span><span>The question</span><span>How I answer it</span></div>
     <ol class="ledger" style="border-top:none">
       <li class="ledger-row">
         <span class="ledger-idx mono">Q.01 · Investors</span>
         <div class="ledger-q">Are we ready for the next investor meeting?</div>
         <div class="ledger-a">A clear narrative, the industry KPIs behind it, and an honest read against the benchmarks, ready before investors ask.</div>
-        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
         <span class="ledger-idx mono">Q.02 · Growth</span>
         <div class="ledger-q">Why did growth slow last quarter?</div>
         <div class="ledger-a">Growth taken apart: cohort, retention, new business, channel and product, until the driver that changed is visible.</div>
-        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
         <span class="ledger-idx mono">Q.03 · Headcount</span>
         <div class="ledger-q">Can we afford 10 more commercial hires?</div>
         <div class="ledger-a">Each hire planned against the return it should bring, with clear performance expectations and a date to check them.</div>
-        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
         <span class="ledger-idx mono">Q.04 · Execution</span>
         <div class="ledger-q">How do we execute the plan?</div>
         <div class="ledger-a">The financial plan broken into OKRs and milestones, then tracked with the project discipline that keeps them moving.</div>
-        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
         <span class="ledger-idx mono">Q.05 · Returns</span>
         <div class="ledger-q">Did the investment pay off?</div>
         <div class="ledger-a">From the original case to the actual return: what was promised, what was delivered, and what it added in shareholder value.</div>
-        <span class="ledger-arr">→</span>
       </li>
       <li class="ledger-row">
         <span class="ledger-idx mono">Q.06 · Data</span>
         <div class="ledger-q">Why do Sales and Finance report different numbers?</div>
         <div class="ledger-a">One source of truth, and a structured root-cause analysis every time two numbers disagree.</div>
-        <span class="ledger-arr">→</span>
       </li>
     </ol>
   </div>
