@@ -230,18 +230,25 @@
 
     /* ── SECTIONS ── */
     section { padding: 128px 0; }
-    .sec-head {
-      display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 48px;
-      margin-bottom: 56px; align-items: start;
+    .sec-head { margin-bottom: 56px; }
+    .sec-head > div:last-child {
+      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px; align-items: end;
     }
-    .sec-label { display: flex; align-items: center; gap: 10px; color: var(--muted); padding-top: 14px; }
-    .sec-label b { color: var(--accent); font-weight: 500; }
+    .sec-head > div:last-child > :only-child { grid-column: 1 / -1; }
+    .sec-label {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 5px 12px 5px 10px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--line);
+      color: var(--ink-2); margin-bottom: 20px;
+    }
+    .sec-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .sec-h2 {
       font-size: clamp(34px, 4.2vw, 56px); font-weight: 500;
-      letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 18px;
+      letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 0;
     }
     .sec-h2 .serif { font-size: 1.08em; letter-spacing: -0.01em; }
-    .sec-lead { font-size: 17px; color: var(--ink-2); max-width: 560px; }
+    .sec-lead { font-size: 17px; color: var(--ink-2); max-width: 480px; justify-self: end; padding-bottom: 6px; }
 
     /* ── WORK (ledger) ── */
     #work { border-top: 1px solid var(--line); }
@@ -309,8 +316,10 @@
 
     /* ── CONTACT / FOOTER ── */
     #contact { background: var(--ink); color: var(--bg); padding: 128px 0 40px; }
-    #contact .sec-label { color: var(--on-ink-faint); }
-    #contact .sec-label b { color: #8E8EFF; }
+    #contact .sec-label { color: var(--on-ink); background: transparent; border-color: var(--on-ink-line); }
+    #contact .sec-label::before { background: #8E8EFF; }
+    #contact .sec-head > div:last-child { display: block; }
+    #contact .sec-h2 { margin-bottom: 28px; }
     #contact .sec-h2 { color: var(--bg); }
     .contact-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
     .contact-body p { font-size: 17px; color: var(--on-ink); max-width: 540px; }
@@ -342,8 +351,7 @@
       .principle, .principle + .principle { padding: 24px 24px 24px 0; border-left: none; border-bottom: 1px solid var(--line); }
       .principle:nth-child(even) { padding-left: 24px; border-left: 1px solid var(--line); }
       .principle .mono { margin-bottom: 16px; }
-      .sec-head, .ledger-head, .ledger-row, .article-row { grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 24px; gap: 32px; }
-      .sec-head { grid-template-columns: 160px minmax(0, 1fr); }
+      .ledger-head, .ledger-row, .article-row { grid-template-columns: 160px minmax(0, 1fr) minmax(0, 1fr) 24px; gap: 32px; }
       .article-row { grid-template-columns: 160px minmax(0, 1fr) 110px 24px; }
     }
     @media (max-width: 860px) {
@@ -361,8 +369,9 @@
       .path-name { font-size: 13px; }
       .status { font-size: 12px; gap: 8px; white-space: nowrap; }
       section { padding: 80px 0; }
-      .sec-head { grid-template-columns: 1fr; gap: 16px; margin-bottom: 36px; }
-      .sec-label { padding-top: 0; }
+      .sec-head { margin-bottom: 36px; }
+      .sec-head > div:last-child { grid-template-columns: 1fr; gap: 16px; }
+      .sec-lead { justify-self: start; padding-bottom: 0; }
       .ledger-head { display: none; }
       .ledger-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
       .ledger-arr { display: none; }
@@ -449,7 +458,7 @@
 <section id="work">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono"><b>01</b> Work</div>
+      <div class="sec-label mono">Work</div>
       <div>
         <h2 class="sec-h2">Problems I like <span class="serif">to solve.</span></h2>
         <p class="sec-lead">The questions leadership teams bring to me, and how I go about answering them.</p>
@@ -501,7 +510,7 @@
 <section id="thinking">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono"><b>02</b> Thinking</div>
+      <div class="sec-label mono">Thinking</div>
       <div>
         <h2 class="sec-h2">What I <span class="serif">believe.</span></h2>
         <p class="sec-lead">Five principles I keep coming back to. They come from what I've seen work and fail, and they are always in progress.</p>
@@ -541,7 +550,7 @@
 <section id="articles">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono"><b>03</b> Writing</div>
+      <div class="sec-label mono">Writing</div>
       <div>
         <h2 class="sec-h2">Notes from <span class="serif">the finance seat.</span></h2>
       </div>
@@ -559,7 +568,7 @@
 <section id="weekly" style="display: none;">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono"><b>04</b> Weekly brief</div>
+      <div class="sec-label mono">Weekly brief</div>
       <div>
         <h2 class="sec-h2">External signals, <span class="serif">every week.</span></h2>
         <p class="sec-lead">Every week I scan the noise so you don't have to. Seven sections covering what's moving in SaaS, ARR trends, margin pressure, capital markets, and the questions every finance leader should be asking.</p>
@@ -578,7 +587,7 @@
 <section id="contact">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-label mono"><b>→</b> Contact</div>
+      <div class="sec-label mono">Contact</div>
       <div>
         <h2 class="sec-h2">Let's <span class="serif">talk.</span></h2>
         <div class="contact-body">
