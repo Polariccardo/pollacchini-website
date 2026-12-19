@@ -231,11 +231,6 @@
     /* ── SECTIONS ── */
     section { padding: 128px 0; }
     .sec-head { margin-bottom: 56px; }
-    .sec-head > div:last-child {
-      display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 48px; align-items: end;
-    }
-    .sec-head > div:last-child > :only-child { grid-column: 1 / -1; }
     .sec-label {
       display: inline-flex; align-items: center; gap: 8px;
       padding: 5px 12px 5px 10px; border-radius: 999px;
@@ -245,10 +240,10 @@
     .sec-label::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
     .sec-h2 {
       font-size: clamp(34px, 4.2vw, 56px); font-weight: 500;
-      letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 0;
+      letter-spacing: -0.04em; line-height: 1.05; margin-bottom: 18px;
     }
     .sec-h2 .serif { font-size: 1.08em; letter-spacing: -0.01em; }
-    .sec-lead { font-size: 17px; color: var(--ink-2); max-width: 480px; justify-self: end; padding-bottom: 6px; }
+    .sec-lead { font-size: 17px; color: var(--ink-2); max-width: 560px; }
 
     /* ── WORK (ledger) ── */
     #work { border-top: 1px solid var(--line); }
@@ -318,7 +313,6 @@
     #contact { background: var(--ink); color: var(--bg); padding: 128px 0 40px; }
     #contact .sec-label { color: var(--on-ink); background: transparent; border-color: var(--on-ink-line); }
     #contact .sec-label::before { background: #8E8EFF; }
-    #contact .sec-head > div:last-child { display: block; }
     #contact .sec-h2 { margin-bottom: 28px; }
     #contact .sec-h2 { color: var(--bg); }
     .contact-body { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
@@ -370,8 +364,6 @@
       .status { font-size: 12px; gap: 8px; white-space: nowrap; }
       section { padding: 80px 0; }
       .sec-head { margin-bottom: 36px; }
-      .sec-head > div:last-child { grid-template-columns: 1fr; gap: 16px; }
-      .sec-lead { justify-self: start; padding-bottom: 0; }
       .ledger-head { display: none; }
       .ledger-row { grid-template-columns: 1fr; gap: 8px; padding: 22px 0; }
       .ledger-arr { display: none; }
