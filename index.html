@@ -374,219 +374,298 @@
       #contact { padding: 80px 0 32px; }
       .footer-bar { margin-top: 72px; }
     }
+
+    /* ── PLAYBOOK HOMEPAGE ── */
+    .w { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); box-sizing: border-box; }
+    .grid-bg { background-image: linear-gradient(to right, rgba(12,12,11,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(12,12,11,.045) 1px, transparent 1px); background-size: 56px 56px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 500; box-sizing: border-box; text-decoration: none; color: inherit; }
+    .vp { transition: background .15s; }
+    .vp:hover { background: var(--accent-soft); }
+    a.btn-pill-dark:hover { background: var(--accent) !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .article-row .article-cat { color: var(--accent); }
+    @media (max-width: 860px) { .hide-m { display: none !important; } .sec { padding: 80px 0 !important; } }
+    @media (max-width: 640px) { .vp-col { border-right: none !important; border-left: none !important; padding-left: 0 !important; padding-right: 0 !important; border-bottom: 1px solid var(--line); } .pbcol { border-left: none !important; padding-left: 0 !important; padding-right: 0 !important; border-bottom: 1px solid var(--line); } .split-r { border-left: none !important; padding-left: 0 !important; } }
   </style>
 </head>
 <body>
-
+<div style="font-family:var(--font-body);color:var(--ink);background:var(--bg)">
 <!-- ── NAV ── -->
 <nav>
   <div class="wrap nav-inner">
-    <a href="#hero" class="nav-logo"><span class="nav-mark">R<b>P</b></span>Riccardo Pollacchini</a>
+    <a href="#top" class="nav-logo"><span class="nav-mark">R<b>P</b></span>Riccardo Pollacchini</a>
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="#work">Work</a></li>
-        <li><a href="#thinking">Thinking</a></li>
-        <li><a href="#articles">Writing</a></li>
+        <li><a href="#thesis">Thesis</a></li>
+        <li><a href="#delivers">What finance delivers</a></li>
+        <li><a href="#playbook">Playbook</a></li>
+        <li><a href="#proof">Proof</a></li>
+        <li><a href="#writing">Writing</a></li>
       </ul>
-      <a href="#contact" class="btn btn-dark btn-sm">Get in touch</a>
+      <a href="#subscribe" class="btn btn-dark btn-sm">Weekly brief</a>
       <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
         <span></span><span></span><span></span>
       </button>
     </div>
   </div>
 </nav>
-
-<!-- ── MOBILE NAV MENU ── -->
 <div class="nav-mobile-menu" id="nav-mobile-menu">
-  <a href="#work" onclick="closeMobileMenu()">Work</a>
-  <a href="#thinking" onclick="closeMobileMenu()">Thinking</a>
-  <a href="#articles" onclick="closeMobileMenu()">Writing</a>
+  <a href="#thesis" onclick="closeMobileMenu()">Thesis</a>
+  <a href="#delivers" onclick="closeMobileMenu()">What finance delivers</a>
+  <a href="#playbook" onclick="closeMobileMenu()">Playbook</a>
+  <a href="#proof" onclick="closeMobileMenu()">Proof</a>
+  <a href="#writing" onclick="closeMobileMenu()">Writing</a>
   <a href="#contact" onclick="closeMobileMenu()">Contact</a>
 </div>
 
-<!-- ── HERO ── -->
-<section id="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="status"><span class="dot"></span>Head of Business Finance at Lenus<span class="sep">/</span>Copenhagen</div>
-        <h1 class="hero-h1">Finance as your <span class="accent">scaling</span> <span class="serif">partner.</span></h1>
-        <p class="hero-sub">
-          I'm Riccardo, Head of Business Finance at Lenus, a Nordic health-tech scale-up that has raised more than €80M. I build the planning, analytics and decision systems that connect revenue, cost, cash and execution.
-        </p>
-        <div class="hero-cta">
-          <a href="#work" class="btn btn-dark">What I work on <span class="arr">→</span></a>
-          <a href="#contact" class="btn btn-line">Get in touch</a>
-        </div>
-      </div>
-      <figure class="hero-photo">
-        <img src="/Riccardo_Pollacchini-002_2048px.jpg" alt="Riccardo Pollacchini" />
-        <figcaption><span>Riccardo Pollacchini</span><span class="mono">CPH · CET</span></figcaption>
-      </figure>
-    </div>
-
-    <div class="figures" aria-label="At a glance">
-      <div class="figure"><span class="mono">Role · Head of</span><div class="figure-val">Business Finance</div></div>
-      <div class="figure"><span class="mono">Company</span><div class="figure-val">Lenus <small>Health-tech</small></div></div>
-      <div class="figure"><span class="mono">Capital raised</span><div class="figure-val">€80M+</div></div>
-      <div class="figure"><span class="mono">Focus</span><div class="figure-val">Revenue · Cost · Cash</div></div>
-    </div>
-
-    <ol class="path" aria-label="Career path">
-      <li><span class="mono">01</span><span class="path-name">Engineering</span></li>
-      <li><span class="mono">02</span><span class="path-name">Data</span></li>
-      <li><span class="mono">03</span><span class="path-name">FP&amp;A</span></li>
-      <li class="now"><span class="mono">04 · Now</span><span class="path-name">Business Finance</span></li>
-    </ol>
-    <p class="path-note">With every move I've come closer to <span class="serif">the decisions behind the numbers.</span></p>
-  </div>
+<!-- HERO -->
+<section id="top" class="grid-bg" style="padding:144px 0 72px;border-bottom:1px solid #E7E6E1">
+<div class="w">
+<div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-end">
+<div style="flex:999 1 520px;min-width:0">
+<div style="display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;background:#fff;border:1px solid #E7E6E1;font-size:13px;color:#3A3A36;margin-bottom:32px">
+<span style="width:7px;height:7px;border-radius:50%;background:#16A34A"></span>Head of Business Finance at Lenus <span style="color:#D6D5CF">/</span> Copenhagen</div>
+<h1 style="margin:0 0 28px;font-size:clamp(46px,6.6vw,92px);font-weight:500;line-height:1;letter-spacing:-.045em">With AI, finance is a <span class="serif" style="color:#2E2EFF;font-size:1.08em">tech</span> function.</h1>
+<p style="margin:0 0 36px;max-width:600px;font-size:19px;line-height:1.55;color:#3A3A36">A small team that can play every position automates the routine, manages by exception, and spends its time on the judgement a company needs to run and grow. This is the finance function I build, and the playbook I write down as I go.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="#playbook" class="pill" style="background:#0C0C0B;color:#FAFAF7">Read the playbook <span aria-hidden="true">→</span></a>
+<a href="#subscribe" class="pill" style="background:#fff;border:1px solid #D6D5CF">Get the weekly brief</a>
+</div>
+</div>
+<figure style="flex:1 1 280px;max-width:340px;margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid #E7E6E1;aspect-ratio:4/5;background:#fff">
+<img src="/Riccardo_Pollacchini-002_2048px.jpg" alt="Riccardo Pollacchini" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block">
+<figcaption style="position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:rgba(250,250,247,.9);font-size:12px">Riccardo Pollacchini <span class="mono" style="font-size:10px;color:#75746E">CPH · CET</span></figcaption>
+</figure>
+</div>
+<div style="display:flex;flex-wrap:wrap;margin-top:72px;border-top:1px solid #0C0C0B;border-bottom:1px solid #E7E6E1">
+<div style="flex:1 1 200px;padding:18px 24px 20px 0"><span class="mono" style="color:#75746E;display:block;margin-bottom:8px">Now</span><span style="font-size:20px;font-weight:500;letter-spacing:-.02em">Head of Business Finance</span></div>
+<div style="flex:1 1 200px;padding:18px 24px 20px 0"><span class="mono" style="color:#75746E;display:block;margin-bottom:8px">Company</span><span style="font-size:20px;font-weight:500;letter-spacing:-.02em">Lenus, health-tech</span></div>
+<div style="flex:1 1 200px;padding:18px 24px 20px 0"><span class="mono" style="color:#75746E;display:block;margin-bottom:8px">Capital raised</span><span style="font-size:20px;font-weight:500;letter-spacing:-.02em">€80M+</span></div>
+<div style="flex:1 1 200px;padding:18px 0 20px 0"><span class="mono" style="color:#75746E;display:block;margin-bottom:8px">Path</span><span style="font-size:15px;color:#3A3A36">Engineering → Data → FP&amp;A → <b style="font-weight:500;color:#2E2EFF">Business Finance</b></span></div>
+</div>
+</div>
 </section>
 
-<!-- ── WORK ── -->
-<section id="work">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-label mono">Work</div>
-      <div>
-        <h2 class="sec-h2">Problems I like <span class="serif">to solve.</span></h2>
-        <p class="sec-lead">The questions leadership teams bring to me, and how I go about answering them.</p>
-      </div>
-    </div>
-    <div class="ledger-head mono" aria-hidden="true"><span>The question</span><span>Ref.</span><span>How I answer it</span></div>
-    <ol class="ledger" style="border-top:none">
-      <li class="ledger-row">
-        <div class="ledger-q">Are we ready for the next investor meeting?</div>
-        <span class="ledger-idx mono">Q.01 · Investors</span>
-        <div class="ledger-a">A clear narrative, the industry KPIs behind it, and an honest read against the benchmarks, ready before investors ask.</div>
-      </li>
-      <li class="ledger-row">
-        <div class="ledger-q">Why did growth slow last quarter?</div>
-        <span class="ledger-idx mono">Q.02 · Growth</span>
-        <div class="ledger-a">Growth taken apart: cohort, retention, new business, channel and product, until the driver that changed is visible.</div>
-      </li>
-      <li class="ledger-row">
-        <div class="ledger-q">Can we afford 10 more commercial hires?</div>
-        <span class="ledger-idx mono">Q.03 · Headcount</span>
-        <div class="ledger-a">Each hire planned against the return it should bring, with clear performance expectations and a date to check them.</div>
-      </li>
-      <li class="ledger-row">
-        <div class="ledger-q">How do we execute the plan?</div>
-        <span class="ledger-idx mono">Q.04 · Execution</span>
-        <div class="ledger-a">The financial plan broken into OKRs and milestones, then tracked with the project discipline that keeps them moving.</div>
-      </li>
-      <li class="ledger-row">
-        <div class="ledger-q">Did the investment pay off?</div>
-        <span class="ledger-idx mono">Q.05 · Returns</span>
-        <div class="ledger-a">From the original case to the actual return: what was promised, what was delivered, and what it added in shareholder value.</div>
-      </li>
-      <li class="ledger-row">
-        <div class="ledger-q">Why do Sales and Finance report different numbers?</div>
-        <span class="ledger-idx mono">Q.06 · Data</span>
-        <div class="ledger-a">One source of truth, and a structured root-cause analysis every time two numbers disagree.</div>
-      </li>
-    </ol>
-  </div>
+<!-- WHY NOW -->
+<section id="thesis" class="sec" style="padding:120px 0">
+<div class="w">
+<span class="mono" style="color:#2E2EFF">01 · Why now</span>
+<h2 style="margin:16px 0 18px;font-size:clamp(34px,4.2vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.05;max-width:820px">The cost of routine finance work is falling <span class="serif">towards zero.</span></h2>
+<p style="margin:0 0 48px;max-width:620px;font-size:17px;color:#3A3A36">What stays scarce is judgement. A team built for the old economics, many people moving numbers between sheets, is now the slowest and most expensive way to get it.</p>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid #0C0C0B">
+<div style="flex:1 1 380px;padding:28px 40px 28px 0">
+<div class="mono" style="color:#75746E;margin-bottom:20px">Software builds, runs and checks it</div>
+<div style="display:flex;flex-direction:column;font-size:20px;letter-spacing:-.015em;color:#75746E">
+<span style="padding:12px 0;border-bottom:1px solid #E7E6E1;text-decoration:line-through;text-decoration-color:#D6D5CF">Reconciliations</span>
+<span style="padding:12px 0;border-bottom:1px solid #E7E6E1;text-decoration:line-through;text-decoration-color:#D6D5CF">Consolidations</span>
+<span style="padding:12px 0;border-bottom:1px solid #E7E6E1;text-decoration:line-through;text-decoration-color:#D6D5CF">Variance checks</span>
+<span style="padding:12px 0;text-decoration:line-through;text-decoration-color:#D6D5CF">First-draft commentary</span>
+</div>
+</div>
+<div class="split-r" style="flex:1 1 380px;padding:28px 0 28px 40px;border-left:1px solid #E7E6E1">
+<div class="mono" style="color:#2E2EFF;margin-bottom:20px">People still own it</div>
+<div style="display:flex;flex-direction:column;font-size:20px;font-weight:500;letter-spacing:-.015em">
+<span style="padding:12px 0;border-bottom:1px solid #E7E6E1">Knowing which number matters</span>
+<span style="padding:12px 0;border-bottom:1px solid #E7E6E1">Explaining why it moved</span>
+<span style="padding:12px 0;border-bottom:1px solid #E7E6E1">Deciding what the business should do</span>
+<span style="padding:12px 0">Getting people to actually do it</span>
+</div>
+</div>
+</div>
+</div>
 </section>
 
-<!-- ── THINKING ── -->
-<section id="thinking">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-label mono">Thinking</div>
-      <div>
-        <h2 class="sec-h2">What I <span class="serif">believe.</span></h2>
-        <p class="sec-lead">Five principles I keep coming back to. They come from what I've seen work and fail, and they are always in progress.</p>
-      </div>
-    </div>
-    <ol class="principles">
-      <li class="principle">
-        <span class="mono">P/01</span>
-        <div class="principle-text">A method is worth 100 processes</div>
-        <p class="principle-desc">One shared way of working replaces a hundred separate rules.</p>
-      </li>
-      <li class="principle">
-        <span class="mono">P/02</span>
-        <div class="principle-text">Build systems that nudge people to take the right actions</div>
-        <p class="principle-desc">Make the right action the easiest one to take.</p>
-      </li>
-      <li class="principle">
-        <span class="mono">P/03</span>
-        <div class="principle-text">A tool nobody uses has no impact</div>
-        <p class="principle-desc">Building is the cheap part. Adoption is the real work.</p>
-      </li>
-      <li class="principle">
-        <span class="mono">P/04</span>
-        <div class="principle-text">Complementarity is a necessary foundation for synergy</div>
-        <p class="principle-desc">A team adds up when its roles differ and fit together.</p>
-      </li>
-      <li class="principle">
-        <span class="mono">P/05</span>
-        <div class="principle-text">Explain the why, shape the what, free the how</div>
-        <p class="principle-desc">Give people the reason, agree on the goal together, and let them find the way.</p>
-      </li>
-    </ol>
-  </div>
+<!-- WHAT FINANCE DELIVERS -->
+<section id="delivers" class="sec" style="padding:120px 0;background:#fff;border-top:1px solid #E7E6E1;border-bottom:1px solid #E7E6E1">
+<div class="w">
+<span class="mono" style="color:#2E2EFF">02 · What finance delivers</span>
+<h2 style="margin:16px 0 18px;font-size:clamp(34px,4.2vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.05">Eight jobs, <span class="serif">four layers.</span></h2>
+<p style="margin:0 0 40px;max-width:640px;font-size:17px;color:#3A3A36">Foundation and Analysis never switch off. Transform and Mature are episodic: a decision enters through a business case, gets built, matures, then settles into the continuous layer or leaves finance. Each job answers a question leadership asks.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:40px;font-size:13px">
+<span class="pill" style="min-height:34px;padding:0 14px;border:1px solid #D6D5CF;font-size:13px">Business case</span><span aria-hidden="true" style="color:#75746E">→</span>
+<span class="pill" style="min-height:34px;padding:0 14px;background:#0C0C0B;color:#FAFAF7;font-size:13px">Transform</span><span aria-hidden="true" style="color:#75746E">→</span>
+<span class="pill" style="min-height:34px;padding:0 14px;background:#0C0C0B;color:#FAFAF7;font-size:13px">Mature</span><span aria-hidden="true" style="color:#75746E">→</span>
+<span class="pill" style="min-height:34px;padding:0 14px;background:#EEEEFF;color:#2E2EFF;font-size:13px">Foundation or Analysis</span><span style="color:#75746E">or handed to an owner outside finance</span>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid #0C0C0B">
+
+<div class="vp-col" style="flex:1 1 260px;padding:20px 20px 8px 0;border-right:1px solid #E7E6E1;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;margin-bottom:16px"><span class="mono">Foundation</span><span class="mono" style="color:#16A34A">Continuous</span></div>
+<div class="vp" style="padding:16px 12px;margin:0 -12px;border-radius:10px"><span class="mono" style="color:#75746E">01</span><div style="font-size:18px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px">License to Operate</div><div style="font-size:14px;color:#75746E">“Does money move correctly, every time?”</div></div>
+<div class="vp" style="padding:16px 12px;margin:0 -12px;border-radius:10px"><span class="mono" style="color:#75746E">02</span><div style="font-size:18px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px">Single Source of Truth</div><div style="font-size:14px;color:#75746E">“Why do Sales and Finance report different numbers?”</div></div>
+</div>
+
+<div class="vp-col" style="flex:1 1 260px;padding:20px 20px 8px 20px;border-right:1px solid #E7E6E1;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;margin-bottom:16px"><span class="mono">Analysis</span><span class="mono" style="color:#16A34A">Continuous</span></div>
+<div class="vp" style="padding:16px 12px;margin:0 -12px;border-radius:10px"><span class="mono" style="color:#75746E">03</span><div style="font-size:18px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px">Performance Intelligence</div><div style="font-size:14px;color:#75746E">“Why did growth slow last quarter?” “Are we ready for the next investor meeting?”</div></div>
+</div>
+
+<div class="vp-col" style="flex:1 1 260px;padding:20px 20px 8px 20px;border-right:1px solid #E7E6E1;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;margin-bottom:16px"><span class="mono">Transform</span><span class="mono" style="color:#2E2EFF">Episodic</span></div>
+<div class="vp" style="padding:16px 12px;margin:0 -12px;border-radius:10px"><span class="mono" style="color:#75746E">04</span><div style="font-size:18px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px">Decision Support</div><div style="font-size:14px;color:#75746E">“Can we afford 10 more commercial hires?”</div></div>
+<div class="vp" style="padding:16px 12px;margin:0 -12px;border-radius:10px"><span class="mono" style="color:#75746E">05</span><div style="font-size:18px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px">Project Delivery</div><div style="font-size:14px;color:#75746E">“How do we execute the plan?”</div></div>
+<div class="vp" style="padding:16px 12px;margin:0 -12px;border-radius:10px"><span class="mono" style="color:#75746E">06</span><div style="font-size:18px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px">Transformation Execution</div><div style="font-size:14px;color:#75746E">“How do we make this new territory real?”</div></div>
+</div>
+
+<div class="vp-col" style="flex:1 1 260px;padding:20px 0 8px 20px;box-sizing:border-box">
+<div style="display:flex;justify-content:space-between;margin-bottom:16px"><span class="mono">Mature</span><span class="mono" style="color:#2E2EFF">Episodic</span></div>
+<div class="vp" style="padding:16px 12px;margin:0 -12px;border-radius:10px"><span class="mono" style="color:#75746E">07</span><div style="font-size:18px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px">Efficiency and Scalability</div><div style="font-size:14px;color:#75746E">“Will this still hold at 2x or 5x volume?”</div></div>
+<div class="vp" style="padding:16px 12px;margin:0 -12px;border-radius:10px"><span class="mono" style="color:#75746E">08</span><div style="font-size:18px;font-weight:500;letter-spacing:-.02em;margin:4px 0 6px">Accountability</div><div style="font-size:14px;color:#75746E">“Did the investment pay off?”</div></div>
+</div>
+
+</div>
+</div>
 </section>
 
-<!-- ── ARTICLES ── -->
-<section id="articles">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-label mono">Writing</div>
-      <div>
-        <h2 class="sec-h2">Notes from <span class="serif">the finance seat.</span></h2>
-      </div>
-    </div>
-    <div class="articles" id="articles-list">
-      <div class="article-row is-loading">
-        <span class="mono article-cat">Loading</span>
-        <div class="article-title">Loading articles…</div>
-      </div>
-    </div>
-  </div>
+<!-- PLAYBOOK -->
+<section id="playbook" class="sec" style="padding:120px 0">
+<div class="w">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px">
+<div style="flex:1 1 520px;min-width:0">
+<span class="mono" style="color:#2E2EFF">03 · The playbook</span>
+<h2 style="margin:16px 0 18px;font-size:clamp(34px,4.2vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.05">People, systems, processes. <span class="serif">Always in progress.</span></h2>
+<p style="margin:0;max-width:600px;font-size:17px;color:#3A3A36">How a finance function is built and run, written down so that what is learned is kept. A working file first, a presentation second.</p>
+</div>
+<a href="#writing" class="pill" style="border:1px solid #D6D5CF;background:#fff">Read the articles <span aria-hidden="true">→</span></a>
+</div>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid #0C0C0B">
+
+<div class="pbcol" style="flex:1 1 320px;padding:24px 28px 24px 0;box-sizing:border-box">
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:8px"><span class="mono" style="color:#2E2EFF">3.1</span><span style="font-size:26px;font-weight:500;letter-spacing:-.03em">People</span></div>
+<p style="margin:0 0 16px;font-size:15px;color:#75746E">A small team of strong people who can play every position.</p>
+<div style="display:flex;flex-direction:column">
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Lead like a captain, not a coach</div><div style="font-size:14px;color:#75746E">Leaders play alongside the team, build tools themselves, and never ask for what they wouldn't do.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Think at three levels</div><div style="font-size:14px;color:#75746E">Why we do it, what we do, how we do it. The skill is knowing which one the audience needs.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">A method is worth 100 processes</div><div style="font-size:14px;color:#75746E">A process covers one known case. A method works on the ones nobody has written down.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Make your own mistakes</div><div style="font-size:14px;color:#75746E">Own them, say so fast, learn. Each one proves an assumption wrong.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Hire like choosing a roommate</div><div style="font-size:14px;color:#75746E">No rush. Wait for the right person.</div></div>
+</div>
+</div>
+
+<div class="pbcol" style="flex:1 1 320px;padding:24px 28px;border-left:1px solid #E7E6E1;box-sizing:border-box">
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:8px"><span class="mono" style="color:#2E2EFF">3.2</span><span style="font-size:26px;font-weight:500;letter-spacing:-.03em">Systems</span></div>
+<p style="margin:0 0 16px;font-size:15px;color:#75746E">Volume is absorbed by systems, not by more people.</p>
+<div style="display:flex;flex-direction:column">
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">One source of truth</div><div style="font-size:14px;color:#75746E">Billing, revenue, ERP and planning connected, so numbers reconcile by design.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">AI as the first reviewer</div><div style="font-size:14px;color:#75746E">Every forecast and report is checked by AI before a person looks at it.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Nudge the right actions</div><div style="font-size:14px;color:#75746E">Make the right action the easiest one. Good design replaces policing.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Build, don't wait</div><div style="font-size:14px;color:#75746E">With AI a working prototype is days, not a project.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">A tool nobody uses has no impact</div><div style="font-size:14px;color:#75746E">Building is the cheap part. Adoption is the real work.</div></div>
+</div>
+</div>
+
+<div class="pbcol" style="flex:1 1 320px;padding:24px 0 24px 28px;border-left:1px solid #E7E6E1;box-sizing:border-box">
+<div style="display:flex;align-items:baseline;gap:12px;margin-bottom:8px"><span class="mono" style="color:#2E2EFF">3.3</span><span style="font-size:26px;font-weight:500;letter-spacing:-.03em">Processes</span></div>
+<p style="margin:0 0 16px;font-size:15px;color:#75746E">A quiet month is a good month.</p>
+<div style="display:flex;flex-direction:column">
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Manage by exception</div><div style="font-size:14px;color:#75746E">Thresholds and alerts decide what deserves attention, not the full ledger.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Three kinds of work, every week</div><div style="font-size:14px;color:#75746E">Operational, improvement and value-adding. All three get time.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Design for 2x and 5x</div><div style="font-size:14px;color:#75746E">A process is finished when it holds at several times today's volume without adding people.</div></div>
+<div style="padding:14px 0;border-top:1px solid #E7E6E1"><div style="font-weight:500">Close the loop</div><div style="font-size:14px;color:#75746E">A business case is a promise. Finance tracks it and formally closes it.</div></div>
+</div>
+</div>
+
+</div>
+</div>
 </section>
 
-<!-- ── WEEKLY UPDATES ── -->
-<section id="weekly" style="display: none;">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-label mono">Weekly brief</div>
-      <div>
-        <h2 class="sec-h2">External signals, <span class="serif">every week.</span></h2>
-        <p class="sec-lead">Every week I scan the noise so you don't have to. Seven sections covering what's moving in SaaS, ARR trends, margin pressure, capital markets, and the questions every finance leader should be asking.</p>
-      </div>
-    </div>
-    <div class="weekly-grid" id="weekly-grid">
-      <div class="weekly-card" style="opacity:0.4;pointer-events:none;">
-        <div class="weekly-meta"><span class="weekly-issue">Loading…</span></div>
-        <div class="weekly-title">Loading briefs…</div>
-      </div>
-    </div>
-  </div>
+<!-- PROOF -->
+<section id="proof" class="sec" style="padding:120px 0;background:#fff;border-top:1px solid #E7E6E1;border-bottom:1px solid #E7E6E1">
+<div class="w">
+<span class="mono" style="color:#2E2EFF">04 · Proof</span>
+<h2 style="margin:16px 0 18px;font-size:clamp(34px,4.2vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.05">What it looks like <span class="serif">in practice.</span></h2>
+<p style="margin:0 0 48px;max-width:600px;font-size:17px;color:#3A3A36">Three short cases, before and after. Numbers are rounded and companies are not named where they can't be.</p>
+<div style="display:flex;flex-wrap:wrap;gap:20px">
+<article style="flex:1 1 300px;border:1px solid #E7E6E1;border-radius:14px;padding:28px;background:#FAFAF7;display:flex;flex-direction:column;gap:14px">
+<span class="mono" style="color:#75746E">Single Source of Truth</span>
+<div style="font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.3">Sales and Finance on one revenue number</div>
+<div style="display:flex;gap:12px;align-items:baseline;border-top:1px solid #0C0C0B;padding-top:14px;margin-top:auto"><span style="font-size:15px;color:#75746E">[BEFORE]</span><span aria-hidden="true" style="color:#75746E">→</span><span style="font-size:30px;font-weight:500;letter-spacing:-.03em;color:#2E2EFF">[AFTER]</span></div>
+<div style="font-size:14px;color:#75746E">[One line on what changed and how.]</div>
+</article>
+<article style="flex:1 1 300px;border:1px solid #E7E6E1;border-radius:14px;padding:28px;background:#FAFAF7;display:flex;flex-direction:column;gap:14px">
+<span class="mono" style="color:#75746E">Efficiency and Scalability</span>
+<div style="font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.3">Month-end close, automated</div>
+<div style="display:flex;gap:12px;align-items:baseline;border-top:1px solid #0C0C0B;padding-top:14px;margin-top:auto"><span style="font-size:15px;color:#75746E">[X days]</span><span aria-hidden="true" style="color:#75746E">→</span><span style="font-size:30px;font-weight:500;letter-spacing:-.03em;color:#2E2EFF">[Y days]</span></div>
+<div style="font-size:14px;color:#75746E">[Hours of manual work removed per month.]</div>
+</article>
+<article style="flex:1 1 300px;border:1px solid #E7E6E1;border-radius:14px;padding:28px;background:#FAFAF7;display:flex;flex-direction:column;gap:14px">
+<span class="mono" style="color:#75746E">Accountability</span>
+<div style="font-size:21px;font-weight:500;letter-spacing:-.02em;line-height:1.3">A business case, tracked to the end</div>
+<div style="display:flex;gap:12px;align-items:baseline;border-top:1px solid #0C0C0B;padding-top:14px;margin-top:auto"><span style="font-size:15px;color:#75746E">[Promised]</span><span aria-hidden="true" style="color:#75746E">→</span><span style="font-size:30px;font-weight:500;letter-spacing:-.03em;color:#2E2EFF">[Delivered]</span></div>
+<div style="font-size:14px;color:#75746E">[What the decision returned, and what was learned.]</div>
+</article>
+</div>
+</div>
 </section>
 
-<!-- ── CONTACT ── -->
-<section id="contact">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-label mono">Contact</div>
-      <div>
-        <h2 class="sec-h2">Let's <span class="serif">talk.</span></h2>
-        <div class="contact-body">
-          <p>I'm always glad to spar with peers, and I occasionally collaborate with founders and finance leaders on problems where my experience is useful. LinkedIn is the easiest way to reach me.</p>
-          <a href="https://www.linkedin.com/in/riccardo-pollacchini" target="_blank" rel="noopener" class="btn btn-light">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-            Connect on LinkedIn <span class="arr">→</span>
-          </a>
-        </div>
-      </div>
-    </div>
-    <div class="footer-bar mono">
-      <span class="left"><span class="dot"></span>© 2026 Riccardo Pollacchini · pollacchini.com</span>
-      <span>Built with intention</span>
-    </div>
-  </div>
+<!-- WRITING -->
+<section id="writing" class="sec" style="padding:120px 0">
+<div class="w">
+<span class="mono" style="color:#2E2EFF">05 · Writing</span>
+<h2 style="margin:16px 0 18px;font-size:clamp(34px,4.2vw,56px);font-weight:500;letter-spacing:-.04em;line-height:1.05">The playbook, <span class="serif">chapter by chapter.</span></h2>
+<p style="margin:0 0 40px;max-width:600px;font-size:17px;color:#3A3A36">Each article takes one idea from the playbook and tests it against a real problem.</p>
+<div class="articles" id="articles-list">
+<div class="article-row is-loading"><span class="mono article-cat">Loading</span><div class="article-title">Loading articles…</div></div>
+</div>
+
+<div id="subscribe" style="margin-top:64px;display:flex;flex-wrap:wrap;gap:32px;align-items:center;justify-content:space-between;padding:36px;border-radius:16px;border:1px solid #E7E6E1;background:#fff">
+<div style="flex:1 1 380px;min-width:0">
+<span class="mono" style="color:#2E2EFF">Weekly brief · Sundays</span>
+<div style="font-size:28px;font-weight:500;letter-spacing:-.03em;line-height:1.2;margin:10px 0 8px">External signals, <span class="serif">every week.</span></div>
+<p style="margin:0;font-size:15px;color:#75746E">SaaS and ARR trends, margin pressure, capital markets, and the questions a finance leader should be asking. Five minutes on Sunday.</p>
+</div>
+<form name="weekly-brief" method="POST" data-netlify="true" netlify-honeypot="company" action="/?subscribed=1#subscribe" style="flex:1 1 360px;display:flex;flex-wrap:wrap;gap:10px">
+<input type="hidden" name="form-name" value="weekly-brief">
+<p class="sr-only"><label>Leave this empty <input name="company"></label></p>
+<label for="em" class="sr-only">Email address</label>
+<input id="em" name="email" type="email" required placeholder="you@company.com" style="flex:1 1 200px;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #D6D5CF;font:inherit;font-size:15px;background:#FAFAF7;box-sizing:border-box">
+<button type="submit" class="pill" style="border:none;background:#0C0C0B;color:#FAFAF7;font:inherit;font-size:14px;font-weight:500;cursor:pointer;min-height:46px">Subscribe</button>
+<p id="sub-ok" style="display:none;flex-basis:100%;margin:4px 0 0;font-size:14px;color:#16A34A">Thanks, you're on the list.</p>
+</form>
+</div>
+</div>
 </section>
+
+<!-- VOICE -->
+<section class="sec" style="padding:100px 0;background:#EEEEFF">
+<div class="w">
+<span class="mono" style="color:#2E2EFF">06 · How the team works</span>
+<div style="display:flex;flex-direction:column;gap:8px;margin-top:24px">
+<div class="serif" style="font-size:clamp(32px,4.6vw,64px);line-height:1.1">Work hard, party harder.</div>
+<div class="serif" style="font-size:clamp(32px,4.6vw,64px);line-height:1.1;color:#2E2EFF">High ambition, low expectations.</div>
+<div class="serif" style="font-size:clamp(32px,4.6vw,64px);line-height:1.1">You don't stop dancing because you get old; you get old because you stop dancing.</div>
+</div>
+<p style="margin:32px 0 0;max-width:620px;font-size:16px;color:#3A3A36">Culture is performance plus spirit, in balance. Performance is what we deliver; spirit is how we deliver it. A team strong on only one does not last.</p>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="background:#0C0C0B;color:#FAFAF7;padding:120px 0 40px">
+<div class="w">
+<span class="mono" style="color:rgba(250,250,247,.62)">07 · Contact</span>
+<h2 style="margin:16px 0 40px;font-size:clamp(40px,5vw,72px);font-weight:500;letter-spacing:-.045em;line-height:1">Let's <span class="serif" style="color:#8E8EFF">talk.</span></h2>
+<div style="display:flex;flex-wrap:wrap;border-top:1px solid rgba(250,250,247,.18)">
+<div style="flex:1 1 320px;padding:24px 32px 24px 0">
+<div class="mono" style="color:#8E8EFF;margin-bottom:10px">Finance leaders</div>
+<p style="margin:0;font-size:17px;color:rgba(250,250,247,.75)">Building a small, tech-first finance team? I'm always glad to spar on structure, systems and hiring.</p>
+</div>
+<div class="split-r" style="flex:1 1 320px;padding:24px 0 24px 32px;border-left:1px solid rgba(250,250,247,.18)">
+<div class="mono" style="color:#8E8EFF;margin-bottom:10px">Founders and CEOs</div>
+<p style="margin:0;font-size:17px;color:rgba(250,250,247,.75)">Want a second opinion on your finance setup before the next raise or the next hire? Happy to take a look.</p>
+</div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:32px">
+<a href="https://www.linkedin.com/in/riccardo-pollacchini" target="_blank" rel="noopener" class="pill" style="background:#FAFAF7;color:#0C0C0B;min-height:46px">Connect on LinkedIn <span aria-hidden="true">→</span></a>
+<a href="#subscribe" class="pill" style="border:1px solid rgba(250,250,247,.3);color:#FAFAF7;min-height:46px">Get the weekly brief</a>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;margin-top:96px;padding-top:24px;border-top:1px solid rgba(250,250,247,.12);color:rgba(250,250,247,.55)">
+<span class="mono">© 2026 Riccardo Pollacchini · pollacchini.com</span>
+<span class="mono">Copenhagen · CET</span>
+</div>
+</div>
+</section>
+
+</div>
 
 <script>
   // ── MOBILE NAV ──
@@ -663,9 +742,14 @@
       list.innerHTML = '<p class="empty-note">No articles published yet — check back soon.</p>';
       return;
     }
+    const CHAPTERS = {
+      'five-layers-execution-strategy': 'Processes',
+      'ai-building-trap-impact-effort-lens': 'Systems',
+      'finance-tactical-lineup': 'People',
+    };
     list.innerHTML = articles.map(a => `
       <a class="article-row" href="${a.slug ? '/article?slug=' + a.slug : '#'}">
-        <span class="mono article-cat">${a.category || 'Article'}</span>
+        <span class="mono article-cat">${CHAPTERS[a.slug] || a.category || 'Article'}</span>
         <div>
           <div class="article-title">${a.title.replace(/<[^>]+>/g, '')}</div>
           <div class="article-teaser">${ARTICLE_TEASERS[a.slug] || articleTeaser(a.body)}</div>
@@ -689,6 +773,11 @@
   }
 
   loadContent();
+
+  if (new URLSearchParams(location.search).has('subscribed')) {
+    const ok = document.getElementById('sub-ok');
+    if (ok) ok.style.display = 'block';
+  }
 
 </script>
 <!-- Visitor counts: GoatCounter (no cookies) -->
