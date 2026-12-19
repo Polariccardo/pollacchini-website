@@ -206,17 +206,22 @@
     .figure-val small { font-size: 13px; color: var(--muted); font-weight: 400; letter-spacing: 0; }
 
     /* career path */
-    .path { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin-top: 28px; }
-    .path li { position: relative; padding-top: 18px; padding-right: 16px; }
-    .path li::before {
-      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: var(--line);
+    .path { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); list-style: none; margin-top: 28px; }
+    .path::before {
+      /* one line across the whole path: light at the start, full blue at Business Finance */
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(to right, #DCDCFF 0%, #A6A6FF 30%, #6C6CFF 55%, var(--accent) 75%, var(--accent) 100%);
     }
+    .path li { position: relative; padding-top: 18px; padding-right: 16px; }
     .path li::after {
       content: ''; position: absolute; top: -3px; left: 0; width: 8px; height: 8px;
-      border-radius: 50%; background: var(--bg); border: 1.5px solid var(--line-strong);
+      border-radius: 50%; background: var(--bg); border: 1.5px solid var(--dot-c);
     }
-    .path li.now::before { background: linear-gradient(to right, var(--accent), var(--accent-soft)); }
-    .path li.now::after { background: var(--accent); border-color: var(--accent); }
+    .path li:nth-child(1) { --dot-c: #DCDCFF; }
+    .path li:nth-child(2) { --dot-c: #A6A6FF; }
+    .path li:nth-child(3) { --dot-c: #6C6CFF; }
+    .path li.now { --dot-c: var(--accent); }
+    .path li.now::after { background: var(--accent); }
     .path .mono { color: var(--muted); font-size: 10px; display: block; margin-bottom: 4px; }
     .path-name { font-size: 15px; font-weight: 500; }
     .path li:not(.now) .path-name { color: var(--ink-2); }
@@ -408,7 +413,7 @@
         <div class="status"><span class="dot"></span>Head of Business Finance at Lenus<span class="sep">/</span>Copenhagen</div>
         <h1 class="hero-h1">Finance as your <span class="accent">scaling</span> <span class="serif">partner.</span></h1>
         <p class="hero-sub">
-          I'm Riccardo. At <strong>Lenus</strong>, a Nordic health-tech scale-up that has raised more than €80M, I build the planning, analytics and decision systems that connect revenue, cost, cash and execution.
+          I'm Riccardo, Head of Business Finance at Lenus, a Nordic health-tech scale-up that has raised more than €80M. I build the planning, analytics and decision systems that connect revenue, cost, cash and execution.
         </p>
         <div class="hero-cta">
           <a href="#work" class="btn btn-dark">What I work on <span class="arr">→</span></a>
