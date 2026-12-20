@@ -290,19 +290,6 @@
     .article-row:hover .article-arr { color: var(--accent); transform: translateX(3px); }
     .empty-note { color: var(--muted); font-size: 14px; padding: 24px 0; }
 
-    /* ── WEEKLY (hidden until briefs return) ── */
-    #weekly { background: var(--surface); border-top: 1px solid var(--line); }
-    .weekly-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--ink); }
-    .weekly-card { padding: 24px 24px 24px 0; cursor: pointer; }
-    .weekly-card + .weekly-card { padding-left: 24px; border-left: 1px solid var(--line); }
-    .weekly-meta { display: flex; justify-content: space-between; margin-bottom: 16px; }
-    .weekly-issue { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent); }
-    .weekly-date { font-size: 12px; color: var(--muted); }
-    .weekly-title { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.3; margin-bottom: 10px; }
-    .weekly-excerpt { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
-    .weekly-footer { display: flex; justify-content: space-between; }
-    .weekly-link { font-size: 13px; font-weight: 500; color: var(--accent); text-decoration: none; }
-    .weekly-card:hover .weekly-title { color: var(--accent); }
 
     /* ── CONTACT / FOOTER ── */
     #contact { background: var(--ink); color: var(--bg); padding: 128px 0 40px; }
@@ -369,8 +356,6 @@
       .article-row { grid-template-columns: 1fr; gap: 8px; }
       .article-time { text-align: left; }
       .article-arr { display: none; }
-      .weekly-grid { grid-template-columns: 1fr; }
-      .weekly-card + .weekly-card { padding-left: 0; border-left: none; border-top: 1px solid var(--line); }
       #contact { padding: 80px 0 32px; }
       .footer-bar { margin-top: 72px; }
     }
@@ -546,25 +531,6 @@
   </div>
 </section>
 
-<!-- ── WEEKLY UPDATES ── -->
-<section id="weekly" style="display: none;">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="sec-label mono">Weekly brief</div>
-      <div>
-        <h2 class="sec-h2">External signals, <span class="serif">every week.</span></h2>
-        <p class="sec-lead">Every week I scan the noise so you don't have to. Seven sections covering what's moving in SaaS, ARR trends, margin pressure, capital markets, and the questions every finance leader should be asking.</p>
-      </div>
-    </div>
-    <div class="weekly-grid" id="weekly-grid">
-      <div class="weekly-card" style="opacity:0.4;pointer-events:none;">
-        <div class="weekly-meta"><span class="weekly-issue">Loading…</span></div>
-        <div class="weekly-title">Loading briefs…</div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ── CONTACT ── -->
 <section id="contact">
   <div class="wrap">
@@ -615,31 +581,6 @@
     return new Date(dateStr).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   }
 
-  function renderWeekly(briefs) {
-    const grid = document.getElementById('weekly-grid');
-    if (!grid) return;
-    if (!briefs || briefs.length === 0) {
-      grid.innerHTML = '<p class="empty-note">No briefs published yet — check back soon.</p>';
-      return;
-    }
-    grid.innerHTML = briefs.map((b, i) => `
-      <div class="weekly-card" onclick="window.location='/weekly?issue=${b.issue}'" style="cursor:pointer;">
-        <div class="weekly-meta">
-          <span class="weekly-issue">Issue #${String(b.issue).padStart(2,'0')}${i === 0 ? ' · Latest' : ''}</span>
-          <span class="weekly-date">${formatDate(b.date)}</span>
-        </div>
-        <div class="weekly-title">${b.headline || b.title}</div>
-        <div class="weekly-excerpt">${b.excerpt}</div>
-        <div class="weekly-footer">
-          <div class="weekly-tags"></div>
-          <div style="display:flex;gap:12px;align-items:center;">
-            <a href="/weekly?issue=${b.issue}" class="weekly-link" onclick="event.stopPropagation()">Read →</a>
-          </div>
-        </div>
-      </div>
-    `).join('');
-  }
-
   // The line shown under each article title, keyed by slug: the sentence from the
   // article that states its argument. An article without an entry falls back to
   // the first sentence of its opening paragraph (all-caps headings skipped).
@@ -680,8 +621,7 @@
     try {
       const res = await fetch('/.netlify/functions/get-content');
       if (!res.ok) throw new Error('Failed to load');
-      const { articles, weekly } = await res.json();
-      renderWeekly(weekly);
+      const { articles } = await res.json();
       renderArticles(articles);
     } catch (e) {
       console.warn('Could not load dynamic content:', e);
