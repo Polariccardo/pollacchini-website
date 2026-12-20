@@ -83,6 +83,7 @@ export const handler = async (event) => {
       category: extractText(props.Category?.rich_text),
       readTime: extractText(props.ReadTime?.rich_text),
       date: props.Date?.date?.start || "",
+      reviewed: props.Reviewed?.date?.start || "",
       slug: extractText(props.Slug?.rich_text),
       body: decodeTags(bodyFormatted || extractText(props.Body?.rich_text)),
     };
