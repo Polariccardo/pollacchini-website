@@ -383,6 +383,7 @@
         <h1 class="article-title">${article.title}</h1>
         <div class="article-meta">
           ${article.date ? '<span>' + formatDate(article.date) + '</span>' : ''}
+          ${article.reviewed && article.reviewed !== article.date ? '<span>Reviewed ' + formatDate(article.reviewed) + '</span>' : ''}
           ${article.readTime ? '<span>' + article.readTime + '</span>' : ''}
           ${article.category ? '<span class="cat">' + article.category + '</span>' : ''}
         </div>
