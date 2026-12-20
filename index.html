@@ -361,6 +361,11 @@
       #contact { padding: 80px 0 32px; }
       .footer-bar { margin-top: 72px; }
     }
+    /* ── THESIS HERO ── */
+    .w { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); box-sizing: border-box; }
+    .grid-bg { background-image: linear-gradient(to right, rgba(12,12,11,.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(12,12,11,.045) 1px, transparent 1px); background-size: 56px 56px; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 500; box-sizing: border-box; text-decoration: none; color: inherit; }
+    a.btn-pill-dark:hover { background: var(--accent) !important; }
   </style>
 </head>
 <body>
@@ -368,7 +373,7 @@
 <!-- ── NAV ── -->
 <nav>
   <div class="wrap nav-inner">
-    <a href="#hero" class="nav-logo"><span class="nav-mark">R<b>P</b></span>Riccardo Pollacchini</a>
+    <a href="#top" class="nav-logo"><span class="nav-mark">R<b>P</b></span>Riccardo Pollacchini</a>
     <div class="nav-right">
       <ul class="nav-links">
         <li><a href="#work">Work</a></li>
@@ -391,43 +396,34 @@
   <a href="#contact" onclick="closeMobileMenu()">Contact</a>
 </div>
 
-<!-- ── HERO ── -->
-<section id="hero">
-  <div class="wrap">
-    <div class="hero-grid">
-      <div>
-        <div class="status"><span class="dot"></span>Head of Business Finance at Lenus<span class="sep">/</span>Copenhagen</div>
-        <h1 class="hero-h1">Finance is the new <span class="serif accent">tech</span> function.</h1>
-        <p class="hero-sub">
-          I'm Riccardo, Head of Business Finance at Lenus, a Nordic health-tech scale-up that has raised more than €80M. With the advent of AI, I believe in small tech-finance teams that can play every position, automate the routine, manage by exception, and spend their time on the judgement a company needs to run and grow.
-        </p>
-        <div class="hero-cta">
-          <a href="#work" class="btn btn-dark">What I work on <span class="arr">→</span></a>
-          <a href="#contact" class="btn btn-line">Get in touch</a>
-        </div>
-      </div>
-      <figure class="hero-photo">
-        <img src="/Riccardo_Pollacchini-002_2048px.jpg" alt="Riccardo Pollacchini" />
-        <figcaption><span>Riccardo Pollacchini</span><span class="mono">CPH · CET</span></figcaption>
-      </figure>
-    </div>
-
-    <div class="figures" aria-label="At a glance">
-      <div class="figure"><span class="mono">Role · Head of</span><div class="figure-val">Business Finance</div></div>
-      <div class="figure"><span class="mono">Company</span><div class="figure-val">Lenus <small>Health-tech</small></div></div>
-      <div class="figure"><span class="mono">Capital raised</span><div class="figure-val">€80M+</div></div>
-      <div class="figure"><span class="mono">Focus</span><div class="figure-val">Margins · Efficiency</div></div>
-    </div>
-
-    <ol class="path" aria-label="Career path">
-      <li><span class="mono">01</span><span class="path-name">Engineering</span></li>
-      <li><span class="mono">02</span><span class="path-name">Data</span></li>
-      <li><span class="mono">03</span><span class="path-name">FP&amp;A</span></li>
-      <li class="now"><span class="mono">04 · Now</span><span class="path-name">Business Finance</span></li>
-    </ol>
-    <p class="path-note">With every move I've come closer to <span class="serif">the decisions behind the numbers.</span></p>
-  </div>
+<!-- HERO -->
+<section id="top" class="grid-bg" style="padding:144px 0 72px">
+<div class="w">
+<div style="display:flex;flex-wrap:wrap;gap:64px;align-items:flex-end">
+<div style="flex:999 1 520px;min-width:0">
+<div style="display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 10px;border-radius:999px;background:#fff;border:1px solid #E7E6E1;font-size:13px;color:#3A3A36;margin-bottom:32px">
+<span style="width:7px;height:7px;border-radius:50%;background:#16A34A"></span>Head of Business Finance at Lenus <span style="color:#D6D5CF">/</span> Copenhagen</div>
+<h1 style="margin:0 0 28px;font-size:clamp(46px,6.6vw,92px);font-weight:500;line-height:1;letter-spacing:-.045em">Finance is the new <span class="serif" style="color:#2E2EFF;font-size:1.08em">tech</span> function.</h1>
+<p style="margin:0 0 36px;max-width:620px;font-size:19px;line-height:1.55;color:#3A3A36">I'm Riccardo, Head of Business Finance at Lenus, a Nordic health-tech scale-up that has raised more than €80M. With the advent of AI, I believe in small finance teams that can play every position, automate the routine, manage by exception, and spend their time on the judgement a company needs to run and grow.</p>
+<div style="display:flex;flex-wrap:wrap;gap:10px">
+<a href="#work" class="pill btn-pill-dark" style="background:#0C0C0B;color:#FAFAF7">What I work on <span aria-hidden="true">→</span></a>
+<a href="#contact" class="pill" style="background:#fff;border:1px solid #D6D5CF">Get in touch</a>
+</div>
+</div>
+<figure style="flex:1 1 280px;max-width:340px;margin:0;position:relative;border-radius:14px;overflow:hidden;border:1px solid #E7E6E1;aspect-ratio:4/5;background:#fff">
+<img src="/Riccardo_Pollacchini-002_2048px.jpg" alt="Riccardo Pollacchini" style="width:100%;height:100%;object-fit:cover;object-position:center 15%;display:block">
+<figcaption style="position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:8px;background:rgba(250,250,247,.9);font-size:12px">Riccardo Pollacchini <span class="mono" style="font-size:10px;color:#75746E">CPH · CET</span></figcaption>
+</figure>
+</div>
+<div style="display:flex;flex-wrap:wrap;margin-top:72px;border-top:1px solid #0C0C0B;border-bottom:1px solid #E7E6E1">
+<div style="flex:1 1 200px;padding:18px 24px 20px 0"><span class="mono" style="color:#75746E;display:block;margin-bottom:8px">Now</span><span style="font-size:20px;font-weight:500;letter-spacing:-.02em">Head of Business Finance</span></div>
+<div style="flex:1 1 200px;padding:18px 24px 20px 0"><span class="mono" style="color:#75746E;display:block;margin-bottom:8px">Company</span><span style="font-size:20px;font-weight:500;letter-spacing:-.02em">Lenus, health-tech</span></div>
+<div style="flex:1 1 200px;padding:18px 24px 20px 0"><span class="mono" style="color:#75746E;display:block;margin-bottom:8px">Capital raised</span><span style="font-size:20px;font-weight:500;letter-spacing:-.02em">€80M+</span></div>
+<div style="flex:1 1 200px;padding:18px 0 20px 0"><span class="mono" style="color:#75746E;display:block;margin-bottom:8px">Path</span><span style="font-size:15px;color:#3A3A36">Engineering → Data → FP&amp;A → <b style="font-weight:500;color:#2E2EFF">Business Finance</b></span></div>
+</div>
+</div>
 </section>
+
 
 <!-- ── WORK ── -->
 <section id="work">
