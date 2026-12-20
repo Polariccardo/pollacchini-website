@@ -289,6 +289,8 @@
     .article-row:hover .article-title { color: var(--accent); }
     .article-row:hover .article-arr { color: var(--accent); transform: translateX(3px); }
     .empty-note { color: var(--muted); font-size: 14px; padding: 24px 0; }
+    .articles-more { display: flex; justify-content: flex-end; margin-top: 32px; }
+    .articles-more[hidden] { display: none; }
 
 
     /* ── CONTACT / FOOTER ── */
@@ -528,6 +530,9 @@
         <div class="article-title">Loading articles…</div>
       </div>
     </div>
+    <div class="articles-more" id="articles-more" hidden>
+      <a href="/writing" class="btn btn-line">All writing <span class="arr">→</span></a>
+    </div>
   </div>
 </section>
 
@@ -597,6 +602,9 @@
     return first ? first[0] : para;
   }
 
+  // The homepage shows only the latest few articles; /writing lists them all.
+  const HOME_ARTICLE_COUNT = 3;
+
   function renderArticles(articles) {
     const list = document.getElementById('articles-list');
     if (!list) return;
@@ -604,7 +612,9 @@
       list.innerHTML = '<p class="empty-note">No articles published yet — check back soon.</p>';
       return;
     }
-    list.innerHTML = articles.map(a => `
+    // Articles arrive newest first (sorted by Date in get-content).
+    document.getElementById('articles-more').hidden = articles.length <= HOME_ARTICLE_COUNT;
+    list.innerHTML = articles.slice(0, HOME_ARTICLE_COUNT).map(a => `
       <a class="article-row" href="${a.slug ? '/article?slug=' + a.slug : '#'}">
         <span class="mono article-cat">${a.category || 'Article'}</span>
         <div>
