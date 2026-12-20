@@ -1,2 +1,13 @@
 [build]
   functions = "netlify/functions"
+
+# The weekly brief was retired in Dec 2026; send old brief links to the homepage.
+[[redirects]]
+  from = "/weekly"
+  to = "/"
+  status = 301
+
+[[redirects]]
+  from = "/weekly.html"
+  to = "/"
+  status = 301

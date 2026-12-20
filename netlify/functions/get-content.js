@@ -1,5 +1,5 @@
 // netlify/functions/get-content.js
-// Fetches published Articles and Weekly Briefs from Notion at request time.
+// Fetches published Articles from Notion at request time.
 // Called by the frontend on page load to populate dynamic content.
 
 const NOTION_API = "https://api.notion.com/v1";
@@ -59,27 +59,11 @@ function formatArticle(page, index) {
   };
 }
 
-function formatWeeklyBrief(page) {
-  const props = page.properties;
-  const headline = extractText(props.Headline?.rich_text);
-  const trending = extractText(props.Trending?.rich_text);
-  const excerpt = (headline || trending || extractText(props.Body?.rich_text)).slice(0, 160) + "…";
-  return {
-    id: page.id,
-    issue: props.Issue?.number || 0,
-    title: extractText(props.Title?.title),
-    headline: headline,
-    date: props.Date?.date?.start || "",
-    excerpt: excerpt,
-  };
-}
-
 export const handler = async (event) => {
   const token = process.env.NOTION_TOKEN;
   const articlesDbId = process.env.NOTION_ARTICLES_DB;
-  const weeklyDbId = process.env.NOTION_WEEKLY_DB;
 
-  if (!token || !articlesDbId || !weeklyDbId) {
+  if (!token || !articlesDbId) {
     return {
       statusCode: 500,
       body: JSON.stringify({ error: "Missing Notion environment variables" }),
@@ -87,13 +71,9 @@ export const handler = async (event) => {
   }
 
   try {
-    const [articlesRes, weeklyRes] = await Promise.all([
-      queryDatabase(articlesDbId, token),
-      queryDatabase(weeklyDbId, token),
-    ]);
+    const articlesRes = await queryDatabase(articlesDbId, token);
 
     const articles = articlesRes.results.map(formatArticle);
-    const weekly = weeklyRes.results.map(formatWeeklyBrief);
 
     return {
       statusCode: 200,
@@ -101,7 +81,7 @@ export const handler = async (event) => {
         "Content-Type": "application/json",
         "Cache-Control": "public, s-maxage=60", // cache for 60s
       },
-      body: JSON.stringify({ articles, weekly }),
+      body: JSON.stringify({ articles }),
     };
   } catch (err) {
     console.error("get-content error:", err);
