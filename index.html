@@ -9,11 +9,27 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://pollacchini.com/" />
   <meta property="og:title" content="Riccardo Pollacchini - Business Finance" />
-  <meta property="og:description" content="Head of Business Finance at Lenus. I build the planning, analytics and decision systems that connect revenue, cost, cash and execution." />
+  <meta property="og:description" content="Riccardo Pollacchini, Head of Business Finance at Lenus in Copenhagen. Finance is the new tech function: notes on AI, small teams and better decisions." />
   <meta property="og:image" content="https://pollacchini.com/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="description" content="Head of Business Finance at Lenus. I build the planning, analytics and decision systems that connect revenue, cost, cash and execution." />
+  <meta name="description" content="Riccardo Pollacchini, Head of Business Finance at Lenus in Copenhagen. Finance is the new tech function: notes on AI, small teams and better decisions." />
   <meta name="google-site-verification" content="3oQc6HVB5EKEUngj-WmKWfiwO8Ck2LGSXytYJ0fH2t0" />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Riccardo Pollacchini",
+    "jobTitle": "Head of Business Finance",
+    "worksFor": { "@type": "Organization", "name": "Lenus" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Technical University of Denmark (DTU)" },
+      { "@type": "CollegeOrUniversity", "name": "University of Padua" }
+    ],
+    "url": "https://pollacchini.com/",
+    "sameAs": ["https://www.linkedin.com/in/riccardo-pollacchini"]
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -293,6 +309,23 @@
     .articles-more[hidden] { display: none; }
 
 
+    /* ── ABOUT ── */
+    #about { border-top: 1px solid var(--line); }
+    .story { max-width: 700px; margin: 0 auto; }
+    .story p { font-size: 21px; line-height: 1.65; letter-spacing: -0.005em; color: var(--ink-2); text-wrap: pretty; }
+    .story h3 {
+      font-family: var(--font-serif); font-style: italic; font-weight: 400;
+      font-size: 38px; line-height: 1.15; letter-spacing: -0.01em;
+      margin: 56px 0 14px;
+    }
+    .story .sec-head + h3 { margin-top: 0; }
+    /* the ending: the point the story arrives at */
+    .story .story-end { font-size: clamp(38px, 4.6vw, 54px); color: var(--accent); margin: 88px 0 20px; }
+    .story .story-point {
+      font-family: var(--font-serif); font-size: clamp(29px, 3.2vw, 38px); line-height: 1.22;
+      letter-spacing: -0.01em; color: var(--ink); margin: 32px 0; text-wrap: balance;
+    }
+
     /* ── CONTACT / FOOTER ── */
     #contact { background: var(--ink); color: var(--bg); padding: 128px 0 40px; }
     #contact .sec-label { color: var(--on-ink); background: transparent; border-color: var(--on-ink-line); }
@@ -358,6 +391,9 @@
       .article-row { grid-template-columns: 1fr; gap: 8px; }
       .article-time { text-align: left; }
       .article-arr { display: none; }
+      .story p { font-size: 18px; }
+      .story h3 { font-size: 32px; margin-top: 44px; }
+      .story .story-end { margin-top: 64px; }
       #contact { padding: 80px 0 32px; }
       .footer-bar { margin-top: 72px; }
     }
@@ -534,6 +570,28 @@
       <a href="/writing" class="btn btn-line">All writing <span class="arr">→</span></a>
     </div>
   </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="wrap"><div class="story">
+    <div class="sec-head">
+      <div class="sec-label mono">About</div>
+      <h2 class="sec-h2">Four chapters <span class="serif">so far.</span></h2>
+    </div>
+    <h3>Chasing the dream</h3>
+    <p>As a kid in Italy I wanted one thing: to be a professional footballer. I got as far as Serie D, the fourth tier of the Italian game, before an injury ended it. I learned what it takes to go all in on something.</p>
+    <h3>Playing to win, off the pitch</h3>
+    <p>At university in Padua I joined JEst, a company run entirely by students, and worked on projects for real clients. In those years my teams also took first place in two competitions: the Avio Aero GE challenge at Scuola Superiore Sant'Anna in Pisa, and Padua's Management Engineering Business Game. It turned out I hadn't left the competing behind.</p>
+    <h3>Going to the source</h3>
+    <p>I moved to Denmark for DTU and wrote my thesis with Novo Nordisk, on keeping the sterile production of medicines under statistical control. It taught me to fix the process, not just the result.</p>
+    <h3>Growing with the company</h3>
+    <p>I joined Lenus in 2021 as a data specialist. Less than three years later I was leading Business Finance. Every move brought me closer to where the decisions are made.</p>
+    <h3 class="story-end">The lifelong project</h3>
+    <p>Football trained my body. Padua, DTU and Novo Nordisk trained my mind. And the people I've played, studied and built with, from the pitch to Lenus, look after the soul.</p>
+    <p class="story-point">Keeping the three in balance is the one project I never expect to finish.</p>
+    <p>So I still train, I still work hard, and I still make time for good company, and for too many podcasts on history, philosophy, business and politics.</p>
+  </div></div>
 </section>
 
 <!-- ── CONTACT ── -->
