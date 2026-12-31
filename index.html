@@ -293,6 +293,14 @@
     .articles-more[hidden] { display: none; }
 
 
+    /* ── ABOUT ── */
+    #about { background: var(--surface); border-top: 1px solid var(--line); }
+    .about-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 80px; align-items: start; }
+    .about-grid .sec-head { margin-bottom: 0; }
+    .about-text { border-top: 1px solid var(--ink); padding-top: 28px; }
+    .about-text p { font-size: 17px; line-height: 1.65; color: var(--ink-2); max-width: 620px; }
+    .about-text p + p { margin-top: 20px; }
+
     /* ── CONTACT / FOOTER ── */
     #contact { background: var(--ink); color: var(--bg); padding: 128px 0 40px; }
     #contact .sec-label { color: var(--on-ink); background: transparent; border-color: var(--on-ink-line); }
@@ -358,6 +366,7 @@
       .article-row { grid-template-columns: 1fr; gap: 8px; }
       .article-time { text-align: left; }
       .article-arr { display: none; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
       #contact { padding: 80px 0 32px; }
       .footer-bar { margin-top: 72px; }
     }
@@ -532,6 +541,23 @@
     </div>
     <div class="articles-more" id="articles-more" hidden>
       <a href="/writing" class="btn btn-line">All writing <span class="arr">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ── -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="sec-head">
+      <div class="sec-label mono">About</div>
+      <h2 class="sec-h2">A bit <span class="serif">about me.</span></h2>
+    </div>
+    <div class="about-text">
+      <p>As a kid in Italy, my dream was to become a professional footballer. I made it to Serie D, the fourth tier of the Italian game, before an injury ended that. I still love playing, and I still think the best teams are the ones where everyone knows their role and can count on each other.</p>
+      <p>After my engineering degree in Padua, I took a break from studying and spent nine months in London. I wanted to see a bit of the world and learn to stand on my own feet.</p>
+      <p>Then I moved to Denmark to study at DTU, one of Europe's best engineering universities. I came for the degree and stayed for the rest: the way people work here, the atmosphere of Copenhagen, and the society around it.</p>
+      <p>I found my way into finance through data, and I still like building things myself.</p>
+      <p>These days I'm fine-tuning the balance between body, mind and soul. I work out, I work hard, and I make as much time as I can for people. The quiet hours go to podcasts and videos about history and philosophy, business and politics, which I'm told is not everyone's idea of fun.</p>
     </div>
   </div>
 </section>
